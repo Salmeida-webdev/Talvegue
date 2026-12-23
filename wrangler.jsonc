@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "talvegue-api",
+  "main": "worker/api.ts",
+  "compatibility_date": "2026-05-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "vars": {"APP_ORIGIN": "https://talveguelmx.netlify.app"},
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "talvegue",
+    "database_id": "1b624802-a21b-4b27-93fe-17fda402b6b1",
+    "migrations_dir": "drizzle"
+  }],
+  "r2_buckets": [{"binding": "BUCKET", "bucket_name": "talvegue-files"}],
+  "observability": {"enabled": true}
+}

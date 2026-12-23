@@ -1,0 +1,45 @@
+{
+  "name": "talvegue",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build --config vite.netlify.config.mjs",
+    "build:netlify": "npm run typecheck && npm run build",
+    "typecheck": "tsc --noEmit",
+    "test:worker": "node tests/worker.mjs && node tests/worker-security.mjs",
+    "test:edge": "node tests/edge.mjs",
+    "test": "npm run typecheck && npm run test:worker && npm run test:edge && npm run build"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/newsreader": "^5.3.1",
+    "lucide-react": "^1.31.0",
+    "jspdf": "^4.2.1",
+    "pdfjs-dist": "^6.5.438",
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.0.2",
+    "@cloudflare/workers-types": "4.20260515.1",
+    "@types/node": "22.19.19",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "vite": "8.0.13",
+    "wrangler": "4.92.0",
+    "typescript": "5.9.3",
+    "esbuild": "0.28.0",
+    "miniflare": "4.20260515.0"
+  },
+  "overrides": {
+    "miniflare": {
+      "sharp": "0.35.4"
+    }
+  }
+}
